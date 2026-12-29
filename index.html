@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Clone</title>
+
+    <link rel="stylesheet" href="./style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Login Section -->
+    <section class="login-section" id="login-section">
+        <h2>Login to Amazon</h2>
+
+        <form id="login-form">
+            <label>Email:</label>
+            <input type="email" id="login-email"
+            placeholder="Enter your email" required>
+
+            <label>Password:</label>
+            <div class="password-box">
+                <input type="password" id="login-password"
+                placeholder="Enter your password" required>
+
+                <button type="button"
+                onclick="togglePassword('login-password')">👁️</button>
+            </div>
+
+            <p class="forgot-password">
+                <a href="#forgot-section">Forgot Password?</a>
+            </p>
+
+            <button type="submit" class="form-btn">Login</button>
+        </form>
+
+        <p>New customer? <a href="#signup-section">Create Account</a></p>
+    </section>
+
+
+    <!-- Signup Section -->
+    <section class="signup-section" id="signup-section">
+        <h2>Create Account</h2>
+
+        <form id="signup-form">
+            <label>Full Name:</label>
+            <input type="text" id="signup-name"
+            placeholder="Enter your name" required>
+
+            <label>Email:</label>
+            <input type="email" id="signup-email"
+            placeholder="Enter your email" required>
+
+            <label>Password:</label>
+            <div class="password-box">
+                <input type="password" id="signup-password"
+                placeholder="Create password" required>
+
+                <button type="button"
+                onclick="togglePassword('signup-password')">👁️</button>
+            </div>
+
+            <label>Confirm Password:</label>
+            <div class="password-box">
+                <input type="password" id="confirm-password"
+                placeholder="Confirm password" required>
+
+                <button type="button"
+                onclick="togglePassword('confirm-password')">👁️</button>
+            </div>
+
+            <button type="submit" class="form-btn">Create Account</button>
+        </form>
+
+        <p>Already have an account?
+            <a href="#login-section">Login</a>
+        </p>
+    </section>
+
+
+    <!-- Forgot Password Section -->
+    <section class="forgot-section" id="forgot-section">
+        <h2>Forgot Password?</h2>
+
+        <form id="forgot-form">
+            <label>Enter Your Email:</label>
+
+            <input type="email" id="forgot-email"
+            placeholder="Enter your registered email" required>
+
+            <button type="submit" class="form-btn">
+                Reset Password
+            </button>
+        </form>
+
+        <p>Remember Password?
+            <a href="#login-section">Login</a>
+        </p>
+    </section>
+
+
+    <!-- Main Website -->
+    <div class="main-page">
+
+        <!-- Navbar -->
+        <header>
+            <div class="navbar">
+
+                <div class="nav-logo border">
+                    <h2>amazon</h2>
+                </div>
+
+                <div class="nav-address border">
+                    <p>Deliver to</p>
+                    <strong>📍 India</strong>
+                </div>
+
+                <a href="#login-section" class="nav-signin border">
+                    <p id="user-greeting">Hello, sign in</p>
+                    <strong>Account & Login</strong>
+                </a>
+                <button onclick="logoutUser()"class="logout-btn"></button>
+
+                <div class="nav-orders border">
+                    <p>Returns</p>
+                    <strong>& Orders</strong>
+                </div>
+
+                <div class="nav-cart border">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Cart (<span id="cart-count">0</span>)
+                </div>
+
+            </div>
+
+
+            <!-- Search Bar -->
+            <div class="search-area">
+                
+                <select id="category-filter" onchange="filterCategory()">
+    <option value="All">All</option>
+    <option value="Electronics">Electronics</option>
+    <option value="Fashion">Fashion</option>
+</select>
+
+                <input type="text" id="search-input"
+                placeholder="Search Amazon">
+
+                <button onclick="searchProducts()">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+
+
+            <!-- Panel -->
+            <div class="panel">
+                <p>☰ All</p>
+                <p>Today's Deals</p>
+                <p>Customer Service</p>
+                <p>Registry</p>
+                <p>Gift Cards</p>
+                <p>Sell</p>
+            </div>
+        </header>
+
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Welcome to Amazon</h1>
+                <p>Shop Electronics, Fashion and more.</p>
+
+                <button onclick="scrollToProducts()">
+                    Shop Now
+                </button>
+            </div>
+        </section>
+
+
+        <!-- Categories -->
+        <section class="category-section">
+            <h2>Shop By Category</h2>
+
+            <div class="category-container">
+
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e">
+                    <h3>Electronics</h3>
+                </div>
+
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+                    <h3>Fashion</h3>
+                </div>
+
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30">
+                    <h3>Smart Watches</h3>
+                </div>
+
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f">
+                    <h3>Cameras</h3>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Trending Products -->
+        <section class="product-section">
+            <h2>Trending Products</h2>
+            <div class="product-container" id="trending-products"></div>
+        </section>
+
+
+        <!-- All Products -->
+        <section class="product-section all-products" id="all-products">
+            <h2>All Products</h2>
+            <div class="product-container" id="product-container"></div>
+        </section>
+        <!-- Product Details Section -->
+
+<section id="product-details" class="product-details">
+    <button onclick="closeProductDetails()">Back to Products</button>
+
+    <div id="details-container"></div>
+</section>
+
+
+        <!-- Cart Section -->
+        <section class="cart-section" id="cart-section">
+            <h2>Shopping Cart</h2>
+
+            <div id="cart-items">
+                Your cart is empty.
+            </div>
+
+            <h3>Total: ₹<span id="cart-total">0</span></h3>
+
+            <button onclick="clearCart()" class="clear-cart-btn">
+                Clear Cart
+            </button>
+
+            <button onclick="placeOrder()" class="checkout-btn">
+                Place Order
+            </button>
+        </section>
+
+
+        <!-- Footer -->
+        <footer>
+            <h2>amazon</h2>
+            <p>© 2026 Amazon Clone. All Rights Reserved.</p>
+        </footer>
+
+    </div>
+
+    <script src="./script.js"></script>
+
+</body>
+</html>
